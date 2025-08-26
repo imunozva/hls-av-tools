@@ -5,7 +5,7 @@ export LC_ALL=C LANG=C
 URL_RAW="${1:?Falta URL}"; DUR="${2:-60}"
 UA="${UA:-AppleCoreMedia/1.0 (iOS; like Mac OS X)}"; CK="${CK:-}"
 
-URL="${URL_RAW//\\/}"; [[ "$URL" == http://\* ]] && URL="https://${URL#http://}"
+URL="${URL_RAW//\\/}"; [[ "$URL" == http://* ]] && URL="https://${URL#http://}"
 hdr=(-user_agent "$UA"); [[ -n "$CK" ]] && hdr+=(-headers "Cookie: $CK\r\n")
 
 : > pts_a.txt; : > pts_v.txt
